@@ -239,7 +239,10 @@ def main():
                         help="reuse the existing token counts instead of running the tokenizer")
     parser.add_argument("--tokens", default="token_counts.csv")
     parser.add_argument("--fit-col", default="fits_with_comments")
-    parser.add_argument("--exclude-projects", nargs="*", default=[])
+    # The same default as 2_dataset_preparation.py: trove-2.1.0 has no smelly method and is left out of
+    # the experiments, so its statistics and figures leave it out too (pass --exclude-projects with no
+    # name to keep every project)
+    parser.add_argument("--exclude-projects", nargs="*", default=["trove-2.1.0"])
     parser.add_argument("--out", default="dataset_stats.csv")
     parser.add_argument("--figure-projects", default="figures/figure2_dataset_projects.png")
     parser.add_argument("--figure-length", default="figures/figure3_dataset_length.png")

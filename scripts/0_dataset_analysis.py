@@ -175,7 +175,7 @@ def plot(stats, rows, tok_col, budget, out_projects, out_length):
     ax.barh(names, clean, color=CLEAN_COLOR, height=0.62, label="Clean", edgecolor="white", linewidth=1.5)
     ax.barh(names, smell, left=clean, color=SMELL_COLOR, height=0.62, label="Smell", edgecolor="white", linewidth=1.5)
     for i, p in enumerate(projects):
-        ax.text(p["total"] + 1, i, f"{p['smell_pct']:.0f}% smell", va="center", fontsize=8.5, color=MUTED)
+        ax.text(p["total"] + 1, i, f"{p['smell_pct']:.1f}% smell", va="center", fontsize=8.5, color=MUTED)
     ax.set_xlim(0, max(p["total"] for p in projects) * 1.3)
     ax.set_xlabel("Methods", color=MUTED)
     ax.legend(frameon=False, loc="lower right", fontsize=9)

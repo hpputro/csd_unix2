@@ -1,5 +1,6 @@
 Python                           3.12.9
 OS                               Linux-6.8.0-107-generic-x86_64-with-glibc2.39
+Distribution                     Ubuntu 24.04.4 LTS
 CPU                              AMD Ryzen 9 5950X 16-Core Processor
 CUDA (torch build)               12.4
 cuDNN                            90100

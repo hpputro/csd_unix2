@@ -67,6 +67,14 @@ def cpu_name():
     return platform.processor() or "unknown"
 
 
+def distribution():
+    """Name and version of the Linux distribution, e.g. "Ubuntu 24.04.4 LTS"."""
+    try:
+        return platform.freedesktop_os_release().get("PRETTY_NAME", "unknown")
+    except (OSError, AttributeError):
+        return platform.system()
+
+
 def model_commit():
     """Commit of the cached checkpoint, so the exact weights can be cited."""
     try:
@@ -84,7 +92,8 @@ def main():
     parser.add_argument("--out", default="results/versions.txt")
     args = parser.parse_args()
 
-    rows = [("Python", platform.python_version()), ("OS", platform.platform()), ("CPU", cpu_name())]
+    rows = [("Python", platform.python_version()), ("OS", platform.platform()), ("Distribution", distribution()),
+            ("CPU", cpu_name())]
     rows += gpu_info()
     rows += package_versions()
     rows.append((f"{MODEL} commit", model_commit()))

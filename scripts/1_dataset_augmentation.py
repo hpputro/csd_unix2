@@ -171,6 +171,7 @@ def plot_operators(clean, smell, out):
     """Share of valid variants (changed, parses, fits the input in both representations) out of
     the methods tried, per operator, for the 254 clean and 96 smelly methods of the experiment;
     operators sorted by their smelly share, the number at each bar end is that share in percent, to one decimal.
+    The legend gives each class's valid variants and trials over all operators.
     It shows as a figure what Table 4 of the draft lists."""
     import matplotlib
     matplotlib.use("Agg")
@@ -178,13 +179,18 @@ def plot_operators(clean, smell, out):
 
     plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans"]})
     share = lambda r: 100 * int(r["ok"]) / int(r["total"])
+    # The legend gives each class's totals over all operators (its Total row), so the pool size in
+    # the text can be read off the figure
+    totals = {name: next(r for r in rows if r["op_id"] == "") for name, rows in (("smell", smell), ("clean", clean))}
+    legend = {name: f"{name.capitalize()} ({int(r['ok']):,} valid of {int(r['total']):,} trials)"
+              for name, r in totals.items()}
     clean = {r["operator"]: share(r) for r in clean if r["op_id"] != ""}
     smell = {r["operator"]: share(r) for r in smell if r["op_id"] != ""}
     names = sorted(smell, key=lambda n: (smell[n], clean[n]))
     fig, ax = plt.subplots(figsize=(6.6, 5.0))
     y = range(len(names))
-    for offset, values, color, label in ((0.2, smell, analysis.SMELL_COLOR, "Smell"),
-                                         (-0.2, clean, analysis.CLEAN_COLOR, "Clean")):
+    for offset, values, color, label in ((0.2, smell, analysis.SMELL_COLOR, legend["smell"]),
+                                         (-0.2, clean, analysis.CLEAN_COLOR, legend["clean"])):
         ax.barh([i + offset for i in y], [values[n] for n in names], height=0.38, color=color, label=label,
                 edgecolor="white", linewidth=1)
         for i, n in enumerate(names):
